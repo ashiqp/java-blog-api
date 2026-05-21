@@ -1,5 +1,6 @@
 package com.palakkal.blogapi.security;
 
+import com.palakkal.blogapi.security.authtoken.AuthTokenAuthenticationFilter;
 import com.palakkal.blogapi.security.jwt.JWTAuthenticationFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -19,12 +20,14 @@ public class AppSecurityConfig {
     @Autowired
     private JWTAuthenticationFilter jwtAuthenticationFilter;
 
+    @Autowired
+    private AuthTokenAuthenticationFilter authTokenAuthenticationFilter;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable);
-
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/users/**")
                 .permitAll()
@@ -33,6 +36,7 @@ public class AppSecurityConfig {
                 .anyRequest()
                 .authenticated());
         http.addFilterBefore(jwtAuthenticationFilter, AnonymousAuthenticationFilter.class);
+        http.addFilterBefore(authTokenAuthenticationFilter, AnonymousAuthenticationFilter.class);
         http.sessionManagement(config -> config.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         return http.build();
     }
