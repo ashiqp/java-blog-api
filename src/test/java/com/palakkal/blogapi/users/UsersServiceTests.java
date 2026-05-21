@@ -1,12 +1,12 @@
 package com.palakkal.blogapi.users;
 
+import com.palakkal.blogapi.security.jwt.JWTService;
 import com.palakkal.blogapi.users.dtos.CreateUserDTO;
 import org.junit.jupiter.api.Test;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -20,7 +20,8 @@ public class UsersServiceTests {
         if (usersService == null) {
             var modelMapper = new ModelMapper();
             var passwordEncoder = new BCryptPasswordEncoder();
-            usersService = new UsersServiceImpl(usersRepository, modelMapper, passwordEncoder);
+            var jwtService = new JWTService();
+            usersService = new UsersServiceImpl(usersRepository, modelMapper, passwordEncoder, jwtService);
         }
         return usersService;
     }

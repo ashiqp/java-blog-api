@@ -1,6 +1,5 @@
 package com.palakkal.blogapi.security.jwt;
 
-import com.palakkal.blogapi.security.jwt.JWTService;
 import org.junit.jupiter.api.Test;
 
 import java.util.Date;
@@ -16,10 +15,8 @@ public class JWTServiceTests {
         var userId = 1122;
         var jwt = jwtService.createJWT(userId, new Date(1779265994), new Date(1779870794));
         System.out.println(jwt);
-        assertEquals(
-                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMTIyIiwiaWF0IjoxNzc5MjY1LCJleHAiOjE3Nzk4NzB9"
-                        + ".gc0L9mrJ1-O8PQmK5-asLgJjvcQPBOc0yaAxSdDlbJQ",
-                jwt);
+        assertEquals("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMTIyIiwiaWF0IjoxNzc5MjY1LCJleHAiOjE3Nzk4NzB9"
+                + ".gc0L9mrJ1-O8PQmK5-asLgJjvcQPBOc0yaAxSdDlbJQ", jwt);
     }
 
     @Test
